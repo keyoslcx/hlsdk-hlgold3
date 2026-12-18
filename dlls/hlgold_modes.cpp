@@ -4,6 +4,7 @@
 #include "player.h"
 #include "weapons.h"
 #include "items.h"
+#include "monsters.h"
 #include "gamerules.h"
 #include "game.h"
 #include "hlgold_modes.h"
@@ -849,3 +850,4 @@ void CHalfLifeGold::PlayerKilled( CBasePlayer *pVictim, entvars_t *pKiller, entv
         }
     }
 }
+
