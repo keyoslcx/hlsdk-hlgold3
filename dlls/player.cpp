@@ -185,6 +185,7 @@ int gmsgTeamNames = 0;
 
 int gmsgStatusText = 0;
 int gmsgStatusValue = 0;
+int gmsgGoldHit = 0;
 
 void LinkUserMessages( void )
 {
@@ -231,6 +232,7 @@ void LinkUserMessages( void )
 
 	gmsgStatusText = REG_USER_MSG( "StatusText", -1 );
 	gmsgStatusValue = REG_USER_MSG( "StatusValue", 3 );
+	gmsgGoldHit = REG_USER_MSG( "GoldHit", 1 );
 }
 
 LINK_ENTITY_TO_CLASS( player, CBasePlayer )
@@ -459,6 +461,7 @@ int CBasePlayer::TakeDamage( entvars_t *pevInflictor, entvars_t *pevAttacker, fl
 		return 0;
 	}
 
+	flDamage = Gold_ModifyDamage( this, pAttacker, pevInflictor, flDamage, bitsDamageType );
 	// keep track of amount of damage last sustained
 	m_lastDamageAmount = (int)flDamage;
 
@@ -4971,4 +4974,5 @@ void CInfoIntermission::Think( void )
 }
 
 LINK_ENTITY_TO_CLASS( info_intermission, CInfoIntermission )
+
 

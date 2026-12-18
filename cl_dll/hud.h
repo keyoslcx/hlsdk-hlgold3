@@ -622,7 +622,7 @@ public:
 	int Redraw( float flTime, int intermission );
 	int UpdateClientData( client_data_t *cdata, float time );
 
-	CHud() : m_iSpriteCount(0), m_pHudList(NULL) {}  
+	CHud() : m_iSpriteCount(0), m_pHudList(NULL), m_flHitmarkerEnd(0.0f), m_iHitmarkerType(0) {}  
 	~CHud();			// destructor, frees allocated memory
 
 	// user messages
@@ -634,6 +634,7 @@ public:
 	void _cdecl MsgFunc_ViewMode( const char *pszName, int iSize, void *pbuf );
 	int _cdecl MsgFunc_SetFOV( const char *pszName,  int iSize, void *pbuf );
 	int  _cdecl MsgFunc_Concuss( const char *pszName, int iSize, void *pbuf );
+	int _cdecl MsgFunc_GoldHit( const char *pszName, int iSize, void *pbuf );
 
 	// Screen information
 	SCREENINFO	m_scrinfo;
@@ -642,6 +643,8 @@ public:
 	int	m_fPlayerDead;
 	int m_iIntermission;
 	bool m_inScope;
+	float m_flHitmarkerEnd;
+	int m_iHitmarkerType;
 
 	// sprite indexes
 	int m_HUD_number_0;
@@ -666,3 +669,4 @@ extern int g_iUser1;
 extern int g_iUser2;
 extern int g_iUser3;
 #endif
+

@@ -163,7 +163,27 @@ int CHud::Redraw( float flTime, int intermission )
 		}
 	}
 
-	// are we in demo mode? do we need to draw the logo in the top corner?
+	    if( !intermission && m_flHitmarkerEnd > flTime && !( m_iHideHUDDisplay & HIDEHUD_ALL ) )
+    {
+        int cx = ScreenWidth / 2;
+        int cy = ScreenHeight / 2;
+        int r = 255, g = 210, b = 70;
+        if( m_iHitmarkerType == 2 ) { r = 255; g = 45; b = 45; }
+        else if( m_iHitmarkerType == 3 ) { r = 255; g = 130; b = 20; }
+        float frac = ( m_flHitmarkerEnd - flTime ) / 0.22f;
+        if( frac < 0.0f ) frac = 0.0f;
+        if( frac > 1.0f ) frac = 1.0f;
+        int a = (int)( 255.0f * frac );
+        for( int d = 5; d <= 11; d++ )
+        {
+            FillRGBA( cx - d - 1, cy - d - 1, 2, 2, r, g, b, a );
+            FillRGBA( cx + d - 1, cy - d - 1, 2, 2, r, g, b, a );
+            FillRGBA( cx - d - 1, cy + d - 1, 2, 2, r, g, b, a );
+            FillRGBA( cx + d - 1, cy + d - 1, 2, 2, r, g, b, a );
+        }
+    }
+
+    // are we in demo mode? do we need to draw the logo in the top corner?
 	if( m_iLogo )
 	{
 		int x, y, i;
@@ -425,3 +445,4 @@ void CHud::DrawDarkRectangle( int x, int y, int wide, int tall )
 	FillRGBA( x + wide - 1, y + 1, 1, tall - 1, 255, 140, 0, 255 );
 	FillRGBA( x, y + tall - 1, wide - 1, 1, 255, 140, 0, 255 );
 }
+

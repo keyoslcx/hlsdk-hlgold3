@@ -299,6 +299,8 @@ void CHud::Init( void )
 	HOOK_MESSAGE( ViewMode );
 	HOOK_MESSAGE( SetFOV );
 	HOOK_MESSAGE( Concuss );
+	extern int __MsgFunc_GoldHit( const char *pszName, int iSize, void *pbuf );
+	HOOK_MESSAGE( GoldHit );
 
 	// TFFree CommandMenu
 	HOOK_COMMAND( "+commandmenu", OpenCommandMenu );
@@ -780,3 +782,4 @@ bool CHud::UseVguiScoreBoard()
 {
 	return m_pCvarScoreboardVGUI && m_pCvarScoreboardVGUI->value;
 }
+

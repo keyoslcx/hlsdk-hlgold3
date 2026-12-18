@@ -133,3 +133,20 @@ int CHud::MsgFunc_Concuss( const char *pszName, int iSize, void *pbuf )
 		this->m_StatusIcons.DisableIcon( "dmg_concuss" );
 	return 1;
 }
+
+int __MsgFunc_GoldHit( const char *pszName, int iSize, void *pbuf )
+{
+    return gHUD.MsgFunc_GoldHit( pszName, iSize, pbuf );
+}
+
+int CHud::MsgFunc_GoldHit( const char *pszName, int iSize, void *pbuf )
+{
+    BEGIN_READ( pbuf, iSize );
+    m_iHitmarkerType = READ_BYTE();
+    m_flHitmarkerEnd = m_flTime + 0.22f;
+    if( m_iHitmarkerType == 2 )
+        gEngfuncs.pfnPlaySoundByName( (char *)"buttons/bell1.wav", 0.45f );
+    else
+        gEngfuncs.pfnPlaySoundByName( (char *)"buttons/blip1.wav", 0.45f );
+    return 1;
+}
