@@ -19,6 +19,7 @@ public:
     virtual const char *GetGameDescription( void );
     virtual void Think( void );
     virtual void InitHUD( CBasePlayer *pl );
+    virtual void UpdateGameMode( CBasePlayer *pPlayer );
     virtual void ClientDisconnected( edict_t *pClient );
     virtual void ClientUserInfoChanged( CBasePlayer *pPlayer, char *infobuffer );
     virtual BOOL ClientCommand( CBasePlayer *pPlayer, const char *pcmd );
@@ -26,6 +27,9 @@ public:
     virtual BOOL FAllowFlashlight( void );
     virtual int PlayerRelationship( CBaseEntity *pPlayer, CBaseEntity *pTarget );
     virtual const char *GetTeamID( CBaseEntity *pEntity );
+    virtual int GetTeamIndex( const char *pTeamName );
+    virtual const char *GetIndexedTeamName( int teamIndex );
+    virtual edict_t *GetPlayerSpawnSpot( CBasePlayer *pPlayer );
     virtual void PlayerSpawn( CBasePlayer *pPlayer );
     virtual void PlayerThink( CBasePlayer *pPlayer );
     virtual BOOL FPlayerCanTakeDamage( CBasePlayer *pPlayer, CBaseEntity *pAttacker );
@@ -39,6 +43,7 @@ public:
 int Gold_GetMode( void );
 const char *Gold_GetModeName( int mode );
 void Gold_PrintModeInfo( CBasePlayer *pPlayer );
+void Gold_HandleClassCommand( CBasePlayer *pPlayer, const char *arg );
 float Gold_ModifyDamage( CBasePlayer *pVictim, CBaseEntity *pAttacker, entvars_t *pevInflictor, float flDamage, int bitsDamageType );
 void Gold_OnPlayerDamaged( CBasePlayer *pVictim, CBaseEntity *pAttacker, int dmg, int hitgroup );
 

@@ -369,7 +369,7 @@ void Host_Say( edict_t *pEntity, int teamonly )
 
 	if( !p || !p[0] || !Q_UnicodeValidate ( p ) )
 		return;
-	while( *p == ' ' ) p++; int plen = strlen( p ); while( plen > 0 && p[plen-1] == ' ' ) p[--plen] = 0; if( FStrEq( p, "/modo" ) || FStrEq( p, "!modo" ) ) { Gold_PrintModeInfo( player ); return; }  // no character found, so say nothing
+	while( *p == ' ' ) p++; int plen = strlen( p ); while( plen > 0 && p[plen-1] == ' ' ) p[--plen] = 0; if( FStrEq( p, "/modo" ) || FStrEq( p, "!modo" ) ) { Gold_PrintModeInfo( player ); return; } if( strnicmp( p, "/clase", 6 ) == 0 || strnicmp( p, "!clase", 6 ) == 0 ) { const char *arg = p + 6; while( *arg == ' ' ) arg++; Gold_HandleClassCommand( player, arg ); return; }  // no character found, so say nothing
 
 	// turn on color set 2  (color on,  no sound)
 	if( player->IsObserver() && ( teamonly ) )
@@ -1963,5 +1963,6 @@ int AllowLagCompensation( void )
 {
 	return 1;
 }
+
 
 

@@ -50,6 +50,7 @@ extern cvar_t mp_spawnprotect;
 extern cvar_t mp_hitmarker;
 extern cvar_t mp_zombietime;
 extern cvar_t mp_roundtime;
+extern cvar_t mp_ctfcaptures;
 
 // Engine Cvars
 extern cvar_t *g_psv_gravity;
@@ -60,4 +61,5 @@ extern cvar_t *g_enable_cheats;
 
 extern cvar_t *g_psv_developer;
 #endif // GAME_H
+
 

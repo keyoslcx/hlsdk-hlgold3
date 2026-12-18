@@ -467,6 +467,7 @@ cvar_t mp_spawnprotect = { "mp_spawnprotect", "2.5", FCVAR_SERVER };
 cvar_t mp_hitmarker = { "mp_hitmarker", "1", FCVAR_SERVER };
 cvar_t mp_zombietime = { "mp_zombietime", "12", FCVAR_SERVER };
 cvar_t mp_roundtime = { "mp_roundtime", "180", FCVAR_SERVER };
+cvar_t mp_ctfcaptures = { "mp_ctfcaptures", "5", FCVAR_SERVER };
 
 // Register your console variables here
 // This gets called one time when the game is initialied
@@ -522,6 +523,7 @@ void GameDLLInit( void )
 	CVAR_REGISTER( &mp_hitmarker );
 	CVAR_REGISTER( &mp_zombietime );
 	CVAR_REGISTER( &mp_roundtime );
+    CVAR_REGISTER( &mp_ctfcaptures );
 
 
 // REGISTER CVARS FOR SKILL LEVEL STUFF
@@ -903,5 +905,6 @@ void GameDLLInit( void )
 
 	SERVER_COMMAND( "exec skill.cfg\n" );
 }
+
 
 
