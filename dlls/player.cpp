@@ -36,6 +36,7 @@
 #include "game.h"
 #include "pm_shared.h"
 #include "hltv.h"
+#include "hlgold_modes.h"
 
 // #define DUCKFIX
 
@@ -487,6 +488,7 @@ int CBasePlayer::TakeDamage( entvars_t *pevInflictor, entvars_t *pevAttacker, fl
 	// this cast to INT is critical!!! If a player ends up with 0.5 health, the engine will get that
 	// as an int (zero) and think the player is dead! (this will incite a clientside screentilt, etc)
 	fTookDamage = CBaseMonster::TakeDamage( pevInflictor, pevAttacker, flDamage >= 0.0f ? floor(flDamage) : ceil(flDamage), bitsDamageType );
+	if( fTookDamage ) Gold_OnPlayerDamaged( this, pAttacker, m_lastDamageAmount, m_LastHitGroup );
 
 	// reset damage time countdown for each type of time based damage player just sustained
 	{
@@ -2836,7 +2838,8 @@ edict_t *EntSelectSpawnPoint( CBaseEntity *pPlayer )
 
 		pSpot = g_pLastSpawn;
 		// Randomize the start spot
-		for( int i = RANDOM_LONG( 1, nNumRandomSpawnsToTry - 1 ); i > 0; i-- )
+		if( nNumRandomSpawnsToTry == 0 ) { pSpot = UTIL_FindEntityByClassname( g_pLastSpawn, "info_player_start" ); if( !FNullEnt( pSpot ) ) goto ReturnSpot; }
+		for( int i = ( nNumRandomSpawnsToTry > 1 ) ? RANDOM_LONG( 1, nNumRandomSpawnsToTry - 1 ) : 0; i > 0; i-- )
 			pSpot = UTIL_FindEntityByClassname( pSpot, "info_player_deathmatch" );
 		if( FNullEnt( pSpot ) )  // skip over the null point
 			pSpot = UTIL_FindEntityByClassname( pSpot, "info_player_deathmatch" );
@@ -4968,3 +4971,4 @@ void CInfoIntermission::Think( void )
 }
 
 LINK_ENTITY_TO_CLASS( info_intermission, CInfoIntermission )
+

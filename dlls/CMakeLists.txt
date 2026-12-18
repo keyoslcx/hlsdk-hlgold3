@@ -86,6 +86,7 @@ set (SVDLL_SOURCES
 	h_cine.cpp
 	h_cycler.cpp
 	h_export.cpp
+	hlgold_modes.cpp
 	handgrenade.cpp
 	hassassin.cpp
 	headcrab.cpp
@@ -219,3 +220,4 @@ if(CMAKE_BUILD_TYPE MATCHES "Release" AND NOT WIN32 AND NOT XASH_PS4)
 			POST_BUILD DEPENDS ${SVDLL_LIBRARY}
 			COMMAND ${CMAKE_STRIP} ${STRIP_FLAGS} $<TARGET_FILE:${SVDLL_LIBRARY}>)
 endif()
+

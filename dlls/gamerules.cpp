@@ -24,7 +24,8 @@
 #include	"gamerules.h"
 #include	"teamplay_gamerules.h"
 #include	"skill.h"
-#include	"game.h"
+#include "game.h"
+#include "hlgold_modes.h"
 
 extern edict_t *EntSelectSpawnPoint( CBaseEntity *pPlayer );
 
@@ -329,7 +330,7 @@ CGameRules *InstallGameRules( void )
 		{
 			// teamplay
 			g_teamplay = 1;
-			return new CHalfLifeTeamplay;
+			return new CHalfLifeGold;
 		}
 		if( sv_busters.value > 0 )
 		{
@@ -340,13 +341,14 @@ CGameRules *InstallGameRules( void )
 		{
 			// vanilla deathmatch
 			g_teamplay = 0;
-			return new CHalfLifeMultiplay;
+			return new CHalfLifeGold;
 		}
 		else
 		{
 			// vanilla deathmatch??
 			g_teamplay = 0;
-			return new CHalfLifeMultiplay;
+			return new CHalfLifeGold;
 		}
 	}
 }
+

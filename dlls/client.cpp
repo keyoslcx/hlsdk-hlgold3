@@ -39,6 +39,7 @@
 #include "usercmd.h"
 #include "netadr.h"
 #include "pm_shared.h"
+#include "hlgold_modes.h"
 
 extern DLL_GLOBAL ULONG		g_ulModelIndexPlayer;
 extern DLL_GLOBAL BOOL		g_fGameOver;
@@ -367,7 +368,8 @@ void Host_Say( edict_t *pEntity, int teamonly )
 	}
 
 	if( !p || !p[0] || !Q_UnicodeValidate ( p ) )
-		return;  // no character found, so say nothing
+		return;
+	if( FStrEq( p, "/modo" ) || FStrEq( p, "!modo" ) ) { Gold_PrintModeInfo( player ); return; }  // no character found, so say nothing
 
 	// turn on color set 2  (color on,  no sound)
 	if( player->IsObserver() && ( teamonly ) )
@@ -1961,3 +1963,4 @@ int AllowLagCompensation( void )
 {
 	return 1;
 }
+

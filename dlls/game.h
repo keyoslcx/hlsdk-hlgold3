@@ -45,6 +45,11 @@ extern cvar_t allowmonsters;
 extern cvar_t bhopcap;
 extern cvar_t sv_pushable_fixed_tick_fudge;
 extern cvar_t sv_busters;
+extern cvar_t mp_gamemode;
+extern cvar_t mp_spawnprotect;
+extern cvar_t mp_hitmarker;
+extern cvar_t mp_zombietime;
+extern cvar_t mp_roundtime;
 
 // Engine Cvars
 extern cvar_t *g_psv_gravity;
@@ -55,3 +60,4 @@ extern cvar_t *g_enable_cheats;
 
 extern cvar_t *g_psv_developer;
 #endif // GAME_H
+
